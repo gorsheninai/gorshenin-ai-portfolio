@@ -16,7 +16,7 @@ const copy = {
     ticker:
       "ИИ-РЕКЛАМА ✦ REELS И АВТО-КАНАЛЫ ✦ САЙТЫ И E-COMMERCE ✦ ВЕБ-ПРИЛОЖЕНИЯ ✦ TELEGRAM-БОТЫ ✦ ИИ-РЕКЛАМА ✦ REELS И АВТО-КАНАЛЫ ✦ САЙТЫ И E-COMMERCE ✦ ВЕБ-ПРИЛОЖЕНИЯ ✦ TELEGRAM-БОТЫ ✦",
     archiveTitle: "Больше роликов по нишам",
-    archiveSub: "Недвижимость · Fashion · Reels / Онлайн-школы · Бренды и AI-шоу",
+    archiveSub: "Недвижимость · Fashion · Reels / Эксперты · Бренды и Кино",
     archiveCta: (count: number) => `Смотреть все работы (${count})`,
     formatsTitle: "ФОРМАТЫ РАБОТЫ",
     formatsSub: "Закажите отдельную задачу или запуск всей связки целиком.",
@@ -69,7 +69,7 @@ const copy = {
     ticker:
       "AI COMMERCIALS ✦ REELS & AUTO CHANNELS ✦ WEBSITES & E-COMMERCE ✦ WEB APPS ✦ TELEGRAM BOTS ✦ AI COMMERCIALS ✦ REELS & AUTO CHANNELS ✦ WEBSITES & E-COMMERCE ✦ WEB APPS ✦ TELEGRAM BOTS ✦",
     archiveTitle: "More videos by niche",
-    archiveSub: "Real Estate · Fashion · Reels / EdTech · Brands & AI Shows",
+    archiveSub: "Real Estate · Fashion · Reels / Creators · Brands & Cinema",
     archiveCta: (count: number) => `View all works (${count})`,
     formatsTitle: "FORMATS & TIMELINES",
     formatsSub: "Book a single deliverable or launch the full system together.",
