@@ -1,4 +1,4 @@
-export type WorkCategory = "all" | "real-estate" | "fashion" | "reels" | "products";
+export type WorkCategory = "all" | "real-estate" | "fashion" | "led" | "reels" | "products";
 
 export type WorkItem = {
   id: string;
@@ -17,6 +17,7 @@ export const WORK_CATEGORIES: Array<{
   { id: "all", label: { ru: "Все", en: "All" } },
   { id: "real-estate", label: { ru: "Недвижимость", en: "Real Estate" } },
   { id: "fashion", label: { ru: "Fashion", en: "Fashion" } },
+  { id: "led", label: { ru: "LED-экраны", en: "LED Screens" } },
   { id: "reels", label: { ru: "Reels / Эксперты", en: "Reels / Creators" } },
   { id: "products", label: { ru: "Бренды / Кино", en: "Brands / Cinema" } },
 ];
@@ -48,6 +49,42 @@ export const STATIC_WORKS: WorkItem[] = [
     orientation: "landscape",
     video: "/status.mp4",
     poster: "/posters/status.jpg",
+    year: "2026",
+  },
+  {
+    id: "led-firebird",
+    title: { ru: "ЖАР-ПТИЦА — LED-экран", en: "FIREBIRD — Stage LED" },
+    category: "led",
+    orientation: "landscape",
+    video: "/works/led-firebird.mp4",
+    poster: "/posters/led-firebird.jpg",
+    year: "2026",
+  },
+  {
+    id: "led-snowmaiden",
+    title: { ru: "СНЕГУРОЧКА — LED-экран", en: "SNOWMAIDEN — Stage LED" },
+    category: "led",
+    orientation: "landscape",
+    video: "/works/led-snowmaiden.mp4",
+    poster: "/posters/led-snowmaiden.jpg",
+    year: "2026",
+  },
+  {
+    id: "led-esenin",
+    title: { ru: "ЕСЕНИН — LED-экран", en: "YESENIN — Stage LED" },
+    category: "led",
+    orientation: "landscape",
+    video: "/works/led-esenin.mp4",
+    poster: "/posters/led-esenin.jpg",
+    year: "2026",
+  },
+  {
+    id: "led-slavic",
+    title: { ru: "СЛАВЯНСКИЙ ВЗГЛЯД — LED-экран", en: "SLAVIC GAZE — Stage LED" },
+    category: "led",
+    orientation: "landscape",
+    video: "/works/led-slavic.mp4",
+    poster: "/posters/led-slavic.jpg",
     year: "2026",
   },
   {
@@ -149,6 +186,15 @@ export const STATIC_WORKS: WorkItem[] = [
     orientation: "portrait",
     video: "/works/bro.mp4",
     poster: "/posters/bro.jpg",
+    year: "2026",
+  },
+  {
+    id: "led-stage-intro",
+    title: { ru: "INTRO — Вертикальный LED-экран", en: "INTRO — Vertical Stage LED" },
+    category: "led",
+    orientation: "portrait",
+    video: "/works/led-stage-intro.mp4",
+    poster: "/posters/led-stage-intro.jpg",
     year: "2026",
   },
   {
@@ -299,6 +345,7 @@ export const STATIC_WORKS: WorkItem[] = [
 
 export function classifyUploadedCategory(text: string): Exclude<WorkCategory, "all"> {
   const lower = text.toLowerCase();
+  if (/led|лэд|экран|сцен|stage|жар|снегур|есенин|славян/.test(lower)) return "led";
   if (/недвиж|жк|лист|метал|real estate|architect|архитект|строй|интерьер|ремонт|платинум|nexus|zalive/.test(lower)) return "real-estate";
   if (/fashion|показ|status|runway|мод|одежд|ankeven|bro/.test(lower)) return "fashion";
   if (/reel|рилс|школ|edtech|macarun|easycode|standup|proxygex|shorts|эксперт|creative/.test(lower)) return "reels";

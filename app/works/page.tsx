@@ -174,6 +174,7 @@ export default function WorksPage() {
       all: allWorks.length,
       "real-estate": 0,
       fashion: 0,
+      led: 0,
       reels: 0,
       products: 0,
     };
