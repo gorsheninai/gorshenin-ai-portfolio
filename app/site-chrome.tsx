@@ -103,19 +103,21 @@ export default function SiteChrome() {
           {lang === "ru" ? "EN" : "RU"}
         </button>
 
-        <a
-          className="gorshenin-social-button gorshenin-instagram"
-          href="https://www.instagram.com/gorshenin.ai"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Instagram — gorshenin.ai"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2" />
-            <circle cx="12" cy="12" r="4.1" />
-            <circle className="icon-fill" cx="17.55" cy="6.55" r="1.05" />
-          </svg>
-        </a>
+        {lang === "en" && (
+          <a
+            className="gorshenin-social-button gorshenin-instagram"
+            href="https://www.instagram.com/gorshenin.ai"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Instagram — gorshenin.ai"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2" />
+              <circle cx="12" cy="12" r="4.1" />
+              <circle className="icon-fill" cx="17.55" cy="6.55" r="1.05" />
+            </svg>
+          </a>
+        )}
 
         <a
           className="gorshenin-social-button gorshenin-telegram"

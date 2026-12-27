@@ -263,7 +263,7 @@ export default function Home() {
             <div className="contact-plates">
               <a className="contact-plate" href="https://instagram.com/gorshenin.ai" target="_blank" rel="noreferrer">
                 <span className="contact-plate-top">
-                  <span className="contact-plate-label">Instagram</span>
+                  <span className="contact-plate-label">{lang === "ru" ? "Instagram*" : "Instagram"}</span>
                   <svg className="contact-plate-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M7 17 17 7" />
                     <path d="M8 7h9v9" />
@@ -287,6 +287,11 @@ export default function Home() {
                 <strong className="contact-plate-value">gorsheninai2001@gmail.com</strong>
               </button>
             </div>
+            {lang === "ru" && (
+              <p className="contact-legal-note">
+                *Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой на территории РФ.
+              </p>
+            )}
           </div>
         </div>
       </section>

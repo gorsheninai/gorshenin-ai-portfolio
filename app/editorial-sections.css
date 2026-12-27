@@ -1044,6 +1044,14 @@
   white-space: nowrap;
 }
 
+.contact-legal-note {
+  margin: 4px 0 0;
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(241, 240, 234, .44);
+}
+
 @media (max-width: 1120px) {
   .formats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
