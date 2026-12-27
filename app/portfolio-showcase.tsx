@@ -152,10 +152,10 @@ const showcaseCopy = {
 } as const;
 
 const schools = [
-  { number: "01", name: "MACARUN", video: "/on1.mp4", poster: "/posters/on1.jpg", keywords: ["macarun", "макарун"] },
-  { number: "02", name: "EASYCODE", video: "/on2.mp4", poster: "/posters/on2.jpg", keywords: ["easycode", "easycod", "изи код"] },
-  { number: "03", name: "STANDUP", video: "/on3.mp4", poster: "/posters/on3.jpg", keywords: ["standup", "stand up", "стендап"] },
-  { number: "04", name: "PROXYGEX", video: "/on4.mp4", poster: "/posters/on4.jpg", keywords: ["proxygex", "proxy gex", "проксигекс"] },
+  { number: "01", name: "ANKEVEN", video: "/works/ankeven.mp4", poster: "/posters/ankeven.jpg", keywords: ["ankeven", "анкевен"] },
+  { number: "02", name: "PONTALOGIYA", video: "/works/pontalogia.mp4", poster: "/posters/pontalogia.jpg", keywords: ["pontalogia", "понталогия"] },
+  { number: "03", name: "NANO BANANA", video: "/works/nanobanana.mp4", poster: "/posters/nanobanana.jpg", keywords: ["nanobanana", "нано банано"] },
+  { number: "04", name: "EASYCODE", video: "/on2.mp4", poster: "/posters/on2.jpg", keywords: ["easycode", "easycod", "изи код"] },
 ] as const;
 
 function searchText(item: MediaItem) {
