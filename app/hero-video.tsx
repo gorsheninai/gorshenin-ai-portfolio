@@ -16,19 +16,36 @@ export default function HeroVideo() {
     video.loop = true;
     video.playsInline = true;
 
-    const startPlayback = () => {
-      video.play().catch(() => undefined);
+    let isVisible = true;
+    const syncPlayback = () => {
+      const shouldPlay = !document.hidden && isVisible;
+      if (shouldPlay) {
+        if (video.paused) void video.play().catch(() => undefined);
+      } else if (!video.paused) {
+        video.pause();
+      }
     };
 
-    startPlayback();
-    video.addEventListener("canplay", startPlayback);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        syncPlayback();
+      },
+      { rootMargin: "120px 0px" },
+    );
+    observer.observe(video);
+    syncPlayback();
+    video.addEventListener("canplay", syncPlayback);
+    document.addEventListener("visibilitychange", syncPlayback);
 
     return () => {
-      video.removeEventListener("canplay", startPlayback);
+      observer.disconnect();
+      video.removeEventListener("canplay", syncPlayback);
+      document.removeEventListener("visibilitychange", syncPlayback);
     };
   }, []);
 
-  if (pathname.startsWith("/studio")) return null;
+  if (pathname !== "/") return null;
 
   return (
     <div className={styles.videoShell} aria-hidden="true">

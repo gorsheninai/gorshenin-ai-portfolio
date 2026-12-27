@@ -31,14 +31,14 @@ export default function StudioClient({ userName }: { userName: string }) {
 
   const load = useCallback(async () => {
     const response = await fetch("/api/media", { cache: "no-store" });
-    const data = await response.json();
+    const data = (await response.json()) as { media?: MediaItem[] };
     if (response.ok) setItems(data.media ?? []);
   }, []);
 
   useEffect(() => {
     let active = true;
     fetch("/api/media", { cache: "no-store" })
-      .then((response) => response.json())
+      .then((response) => response.json() as Promise<{ media?: MediaItem[] }>)
       .then((data) => { if (active) setItems(data.media ?? []); })
       .catch(() => { if (active) setItems([]); });
     return () => { active = false; };
@@ -50,7 +50,7 @@ export default function StudioClient({ userName }: { userName: string }) {
     setMessage("");
     const form = event.currentTarget;
     const response = await fetch("/api/admin/media", { method: "POST", body: new FormData(form) });
-    const data = await response.json();
+    const data = (await response.json()) as { error?: string };
     setBusy(false);
     if (!response.ok) {
       setMessage(data.error ?? "Не удалось загрузить файл.");
@@ -64,7 +64,7 @@ export default function StudioClient({ userName }: { userName: string }) {
   async function remove(id: string, title: string) {
     if (!window.confirm(`Удалить «${title}»?`)) return;
     const response = await fetch(`/api/admin/media/${id}`, { method: "DELETE" });
-    const data = await response.json();
+    const data = (await response.json()) as { error?: string };
     if (!response.ok) {
       setMessage(data.error ?? "Не удалось удалить материал.");
       return;

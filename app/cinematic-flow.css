@@ -1,5 +1,6 @@
 /* Keep the fixed contact chrome from covering modal close controls. */
-body:has([role="dialog"]) .gorshenin-socials {
+body:has([role="dialog"]:not([aria-hidden="true"])) .gorshenin-socials,
+body:has([role="dialog"]:not([aria-hidden="true"])) .gorshenin-lang {
   opacity: 0;
   transform: translateY(-12px);
   pointer-events: none;
@@ -9,33 +10,11 @@ body:has([role="dialog"]) .gorshenin-socials {
   transition: opacity .28s ease, transform .35s cubic-bezier(.16,.84,.22,1);
 }
 
-/* Existing cases enter like a continuous film without changing their layout. */
 @supports (animation-timeline: view()) {
-  .work > .projects > .project:not(:first-child) {
-    animation: cinematicProjectReveal linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 30%;
-  }
-
-  .about-copy h2,
-  .process-head h2,
   .contact h2 {
     animation: cinematicTypeReveal linear both;
     animation-timeline: view();
     animation-range: entry 0% cover 34%;
-  }
-}
-
-@keyframes cinematicProjectReveal {
-  from {
-    opacity: .2;
-    transform: translateY(15vh) scale(.955);
-    clip-path: inset(9% 0 0 0);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    clip-path: inset(0);
   }
 }
 
@@ -53,9 +32,6 @@ body:has([role="dialog"]) .gorshenin-socials {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .work > .projects > .project:not(:first-child),
-  .about-copy h2,
-  .process-head h2,
   .contact h2 {
     animation: none !important;
     opacity: 1 !important;

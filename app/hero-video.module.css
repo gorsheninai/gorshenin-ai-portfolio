@@ -16,15 +16,15 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
-  filter: brightness(.58) saturate(.82) contrast(1.08);
+  transform: translateZ(0);
 }
 
 .scrim {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(5,5,5,.36) 0%, rgba(5,5,5,.08) 42%, rgba(5,5,5,.52) 100%),
-    linear-gradient(90deg, rgba(5,5,5,.28) 0%, transparent 40%, rgba(5,5,5,.18) 100%);
+    linear-gradient(180deg, rgba(5,5,5,.58) 0%, rgba(5,5,5,.36) 42%, rgba(5,5,5,.72) 100%),
+    linear-gradient(90deg, rgba(5,5,5,.42) 0%, rgba(5,5,5,.14) 40%, rgba(5,5,5,.32) 100%);
 }
 
 :global(main) {
@@ -43,7 +43,6 @@
 
   .video {
     object-position: center;
-    filter: brightness(.52) saturate(.8) contrast(1.08);
   }
 }
 

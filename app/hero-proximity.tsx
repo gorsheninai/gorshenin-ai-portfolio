@@ -3,18 +3,28 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
+import { useLanguage } from "./language-context";
 
-const CREATIVE_WORD = "КРЕАТИВНЫЙ";
-const PRODUCTION_WORD = "ИИ-ПРОДАКШН";
+const HERO_WORDS = {
+  ru: {
+    creative: "ИИ-ПРОДАКШН",
+    production: "САЙТЫ И БОТЫ",
+  },
+  en: {
+    creative: "AI PRODUCTION",
+    production: "WEBSITES & BOTS",
+  },
+} as const;
 const CREATIVE_RADIUS = 280;
 const RENDER_RADIUS = 250;
 
-function ProximityWord() {
+function ProximityWord({ word }: { word: string }) {
   const letterRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const pointer = useRef({ x: -10000, y: -10000 });
   const animationFrame = useRef<number | null>(null);
 
   useEffect(() => {
+    letterRefs.current = letterRefs.current.slice(0, word.length);
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const hasFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
@@ -22,6 +32,7 @@ function ProximityWord() {
 
     const paint = () => {
       animationFrame.current = null;
+      if (window.scrollY > window.innerHeight * 1.05) return;
 
       letterRefs.current.forEach((letter) => {
         if (!letter) return;
@@ -61,6 +72,7 @@ function ProximityWord() {
     };
 
     const onPointerMove = (event: PointerEvent) => {
+      if (window.scrollY > window.innerHeight * 1.05) return;
       pointer.current = { x: event.clientX, y: event.clientY };
       schedulePaint();
     };
@@ -80,25 +92,25 @@ function ProximityWord() {
       document.documentElement.removeEventListener("mouseleave", reset);
       if (animationFrame.current !== null) window.cancelAnimationFrame(animationFrame.current);
     };
-  }, []);
+  }, [word]);
 
   return (
     <span className="proximity-word" aria-hidden="true">
-      {[...CREATIVE_WORD].map((letter, index) => (
+      {[...word].map((letter, index) => (
         <span
-          key={`${letter}-${index}`}
+          key={`${word}-${letter}-${index}`}
           ref={(node) => { letterRefs.current[index] = node; }}
           className="creative-letter"
           style={{ animationDelay: `${index * 70}ms` }}
         >
-          {letter}
+          {letter === " " ? "\u00A0" : letter}
         </span>
       ))}
     </span>
   );
 }
 
-function RenderWord() {
+function RenderWord({ word }: { word: string }) {
   const fillRef = useRef<HTMLSpanElement | null>(null);
   const animationFrame = useRef<number | null>(null);
   const pointer = useRef({ x: -10000, y: -10000 });
@@ -114,6 +126,7 @@ function RenderWord() {
 
     const paint = () => {
       animationFrame.current = null;
+      if (window.scrollY > window.innerHeight * 1.05) return;
       const node = fillRef.current;
       if (!node) return;
 
@@ -136,6 +149,7 @@ function RenderWord() {
     };
 
     const onPointerMove = (event: PointerEvent) => {
+      if (window.scrollY > window.innerHeight * 1.05) return;
       pointer.current = { x: event.clientX, y: event.clientY };
       schedulePaint();
     };
@@ -155,40 +169,42 @@ function RenderWord() {
       document.documentElement.removeEventListener("mouseleave", reset);
       if (animationFrame.current !== null) window.cancelAnimationFrame(animationFrame.current);
     };
-  }, []);
+  }, [word]);
 
   return (
     <span className="render-word" aria-hidden="true">
-      <span className="render-outline">{PRODUCTION_WORD}</span>
-      <span ref={fillRef} className="render-fill">{PRODUCTION_WORD}</span>
+      <span className="render-outline">{word}</span>
+      <span ref={fillRef} className="render-fill">{word}</span>
     </span>
   );
 }
 
 export default function HeroProximity() {
   const pathname = usePathname();
+  const { lang } = useLanguage();
   const [creativeTarget, setCreativeTarget] = useState<HTMLElement | null>(null);
   const [productionTarget, setProductionTarget] = useState<HTMLElement | null>(null);
+  const words = HERO_WORDS[lang];
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
       const creative = document.querySelector<HTMLElement>(".hero h1 > span:first-child");
       const production = document.querySelector<HTMLElement>(".hero h1 > span:nth-child(2)");
 
-      if (creative) creative.setAttribute("aria-label", CREATIVE_WORD);
-      if (production) production.setAttribute("aria-label", PRODUCTION_WORD);
+      if (creative) creative.setAttribute("aria-label", words.creative);
+      if (production) production.setAttribute("aria-label", words.production);
 
       setCreativeTarget(creative);
       setProductionTarget(production);
     });
 
     return () => window.cancelAnimationFrame(frame);
-  }, [pathname]);
+  }, [pathname, words.creative, words.production]);
 
   return (
     <>
-      {creativeTarget ? createPortal(<ProximityWord />, creativeTarget) : null}
-      {productionTarget ? createPortal(<RenderWord />, productionTarget) : null}
+      {creativeTarget ? createPortal(<ProximityWord word={words.creative} />, creativeTarget) : null}
+      {productionTarget ? createPortal(<RenderWord word={words.production} />, productionTarget) : null}
     </>
   );
 }

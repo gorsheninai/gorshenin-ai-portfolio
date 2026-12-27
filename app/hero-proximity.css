@@ -13,7 +13,7 @@
   font-family: var(--font-geist-sans), Arial, sans-serif;
   font-size: clamp(3.5rem, 9.1vw, 10rem) !important;
   font-weight: 900;
-  line-height: .78;
+  line-height: .84;
   letter-spacing: -.08em;
   color: var(--paper);
   user-select: none;
@@ -100,8 +100,15 @@
 @media (max-width: 760px) {
   .proximity-word,
   .render-word {
-    font-size: 15.4vw !important;
-    line-height: .84;
+    font-size: clamp(2.15rem, 10.2vw, 3.1rem) !important;
+    line-height: .92;
+    letter-spacing: -.055em;
+    max-width: 100%;
+  }
+
+  html[lang="en"] .proximity-word,
+  html[lang="en"] .render-word {
+    font-size: clamp(2.05rem, 9.3vw, 2.95rem) !important;
   }
 
   .render-word {

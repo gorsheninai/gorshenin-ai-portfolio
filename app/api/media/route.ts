@@ -31,6 +31,10 @@ export async function GET() {
 
     return Response.json({ media: rows }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
+    const message = error instanceof Error ? error.message : "";
+    if (message.includes("no such table") || message.includes("D1") || message.includes("Failed query")) {
+      return Response.json({ media: [] }, { headers: { "Cache-Control": "no-store" } });
+    }
     return Response.json({ error: storageError(error), media: [] }, { status: 500 });
   }
 }

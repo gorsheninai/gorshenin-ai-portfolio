@@ -17,7 +17,7 @@ const worker = {
       return handleImageOptimization(request, {
         fetchAsset: (path) => env.ASSETS.fetch(new Request(new URL(path, request.url))),
         transformImage: async (body, { width, format, quality }) => {
-          const result = await env.IMAGES.input(body).transform(width > 0 ? { width } : {}).output({ format, quality });
+          const result = await env.IMAGES.input(body).transform(width > 0 ? { width } : {}).output({ format: format as "image/jpeg" | "image/png" | "image/webp" | "image/gif" | "image/avif", quality });
           return result.response();
         },
       }, allowedWidths);
