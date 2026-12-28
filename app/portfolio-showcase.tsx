@@ -153,9 +153,9 @@ const showcaseCopy = {
 
 const schools = [
   { number: "01", name: "ANKEVEN", video: "/works/ankeven.mp4", poster: "/posters/ankeven.jpg", keywords: ["ankeven", "анкевен"] },
-  { number: "02", name: "BRO", video: "/works/bro.mp4", poster: "/posters/bro.jpg", keywords: ["bro"] },
-  { number: "03", name: "PLATINUM", video: "/works/platinum-timelapse.mp4", poster: "/posters/platinum-timelapse.jpg", keywords: ["platinum", "платинум"] },
-  { number: "04", name: "CREATIVE", video: "/works/creative-reels.mp4", poster: "/posters/creative-reels.jpg", keywords: ["creative", "эксперт"] },
+  { number: "02", name: "STAGE LED", video: "/works/led-stage-intro.mp4", poster: "/posters/led-stage-intro.jpg", keywords: ["intro", "led", "stage"] },
+  { number: "03", name: "BRO", video: "/works/bro.mp4", poster: "/posters/bro.jpg", keywords: ["bro"] },
+  { number: "04", name: "DOLGIE GORY", video: "/works/re-build-dolgie.mp4", poster: "/posters/re-build-dolgie.jpg", keywords: ["dolgie", "долгие"] },
 ] as const;
 
 function searchText(item: MediaItem) {
