@@ -247,10 +247,10 @@ export default function EditorialSections() {
             />
           </div>
           <div className="ed-float-card ed-float-2">
-            <img src="/dev/statusteam.jpg" alt="" width={1440} height={900} loading="lazy" />
+            <img src={lang === "en" ? "/dev/statusteam-en.jpg" : "/dev/statusteam.jpg"} alt="" width={1440} height={900} loading="lazy" />
           </div>
           <div className="ed-float-card ed-float-3">
-            <img src="/dev/status-shop.jpg" alt="" width={1440} height={900} loading="lazy" />
+            <img src={lang === "en" ? "/dev/status-shop-en.jpg" : "/dev/status-shop.jpg"} alt="" width={1440} height={900} loading="lazy" />
           </div>
           <div className="ed-float-card ed-float-4">
             <video

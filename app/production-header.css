@@ -12,6 +12,13 @@
   min-height: 104px;
   padding: 18px 24px;
   pointer-events: none;
+  transition: background .32s ease, padding .32s ease, min-height .32s ease;
+}
+
+.gorshenin-chrome.is-past-hero {
+  min-height: 68px;
+  padding: 12px 24px;
+  background: linear-gradient(180deg, rgba(6, 7, 8, .84) 0%, rgba(6, 7, 8, .4) 64%, transparent 100%);
 }
 
 .gorshenin-lockup {
@@ -186,6 +193,36 @@
   color: #d8ff36;
 }
 
+.gorshenin-whatsapp {
+  gap: 9px;
+  min-width: 0;
+  padding: 0 18px;
+  border: 1px solid rgba(37, 211, 102, .42);
+  background: rgba(11, 11, 11, .68);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #f1f0ea;
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.gorshenin-whatsapp svg {
+  color: #25d366;
+  transition: color .24s ease;
+}
+
+.gorshenin-whatsapp:hover {
+  background: #25d366;
+  border-color: #25d366;
+  color: #090a0b;
+}
+
+.gorshenin-whatsapp:hover svg {
+  color: #090a0b;
+}
+
 .gorshenin-telegram {
   gap: 10px;
   min-width: 0;
@@ -227,7 +264,8 @@
 }
 
 .gorshenin-social-button svg .icon-fill,
-.gorshenin-telegram svg path {
+.gorshenin-telegram svg path,
+.gorshenin-whatsapp svg path {
   fill: currentColor;
   stroke: none;
 }
@@ -408,6 +446,23 @@ html[lang="en"] .hero h1 > span:nth-child(3)::after {
   .gorshenin-instagram svg {
     width: 18px;
     height: 18px;
+  }
+
+  .gorshenin-whatsapp {
+    width: 38px;
+    min-width: 38px;
+    height: 38px;
+    padding: 0;
+    gap: 0;
+  }
+
+  .gorshenin-whatsapp span {
+    display: none;
+  }
+
+  .gorshenin-whatsapp svg {
+    width: 17px;
+    height: 17px;
   }
 
   .gorshenin-telegram {

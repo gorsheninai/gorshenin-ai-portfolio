@@ -967,6 +967,105 @@
   transform: translate(2px, -2px);
 }
 
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 58px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(37, 211, 102, .45);
+  background: rgba(11, 11, 11, .72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #f1f0ea;
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -.015em;
+  transition: transform .26s cubic-bezier(.16, 1, .3, 1), background .22s ease, border-color .22s ease, color .22s ease;
+}
+
+.hero-whatsapp-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: #25d366;
+  transition: fill .22s ease;
+}
+
+.hero-whatsapp-btn:hover {
+  background: #25d366;
+  border-color: #25d366;
+  color: #090a0b;
+  transform: translateY(-2px);
+}
+
+.hero-whatsapp-btn:hover svg {
+  fill: #090a0b;
+}
+
+.contact-whatsapp {
+  min-height: 76px;
+  padding: 15px 20px 15px 26px;
+  border-radius: 20px;
+  border: 1px solid rgba(37, 211, 102, .42);
+  background: #0e1310;
+  color: #f1f0ea;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-family: var(--font-geist-sans), sans-serif;
+  transition: transform .3s cubic-bezier(.16, 1, .3, 1), background .22s ease, border-color .22s ease, color .22s ease;
+}
+
+.contact-whatsapp .contact-mail-copy span {
+  color: rgba(241, 240, 234, .64);
+}
+
+.contact-whatsapp-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(37, 211, 102, .16);
+  color: #25d366;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  transition: background .22s ease, color .22s ease, transform .3s cubic-bezier(.16, 1, .3, 1);
+}
+
+.contact-whatsapp-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.contact-whatsapp:hover {
+  background: #25d366;
+  border-color: #25d366;
+  color: #090a0b;
+  transform: translate3d(0, -3px, 0);
+}
+
+.contact-whatsapp:hover .contact-mail-copy span {
+  color: rgba(9, 10, 11, .7);
+}
+
+.contact-whatsapp:hover .contact-whatsapp-icon {
+  background: #090a0b;
+  color: #25d366;
+  transform: scale(1.04);
+}
+
 .contact-plates {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1044,6 +1143,14 @@
   white-space: nowrap;
 }
 
+.contact-plate-email .contact-plate-value {
+  font-size: clamp(13px, .95vw, 15.5px);
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
+
 .contact-legal-note {
   margin: 4px 0 0;
   font-family: var(--font-geist-sans), sans-serif;
@@ -1085,6 +1192,11 @@
     bottom: calc(100% - 12px);
     width: 78px;
     height: 78px;
+  }
+
+  .hero-whatsapp-btn {
+    width: 100%;
+    height: 54px;
   }
 
   .contact-plates {

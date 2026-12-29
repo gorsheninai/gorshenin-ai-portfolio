@@ -61,7 +61,7 @@ const devProjects = [
   {
     number: "01",
     slug: "statusteam",
-    image: "/dev/statusteam.jpg",
+    image: { ru: "/dev/statusteam.jpg", en: "/dev/statusteam-en.jpg" },
     url: undefined as string | undefined,
     highlights: {
       ru: [
@@ -87,7 +87,7 @@ const devProjects = [
   {
     number: "02",
     slug: "status-shop",
-    image: "/dev/status-shop.jpg",
+    image: { ru: "/dev/status-shop.jpg", en: "/dev/status-shop-en.jpg" },
     url: "https://statusteamshop.ru",
     highlights: {
       ru: [
@@ -113,7 +113,7 @@ const devProjects = [
   {
     number: "03",
     slug: "bots-apps",
-    image: "/dev/bots-apps.jpg",
+    image: { ru: "/dev/bots-apps.jpg", en: "/dev/bots-apps-en.jpg" },
     url: undefined as string | undefined,
     highlights: {
       ru: [
@@ -524,7 +524,7 @@ export default function PortfolioShowcase() {
               const cardInner = (
                 <>
                   <div className={styles.devMedia}>
-                    <img src={project.image} alt={text.title} width={1440} height={900} loading="lazy" />
+                    <img src={project.image[lang]} alt={text.title} width={1440} height={900} loading="lazy" />
                     {project.url && <span className={styles.devArrow} aria-hidden="true">↗</span>}
                   </div>
 

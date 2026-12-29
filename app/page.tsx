@@ -6,6 +6,7 @@ import { useLanguage } from "./language-context";
 import EditorialSections from "./editorial-sections";
 import ContactMascot from "./contact-mascot";
 import { STATIC_WORKS } from "./works/works-data";
+import { CONTACTS } from "./contacts";
 
 const copy = {
   ru: {
@@ -109,8 +110,11 @@ const copy = {
     ],
     contact1: "HAVE AN IDEA?",
     contact2: "LET’S PUT IT IN MOTION.",
-    contactNote: "Send your goal or reference on Telegram — within 24 hours I’ll reply with a concept, timeline and exact quote.",
+    contactNote: "Send your goal or reference on WhatsApp or Telegram — within 24 hours I’ll reply with a concept, timeline and exact quote.",
     make: "Message on Telegram",
+    whatsappCta: "Message on WhatsApp",
+    whatsappSub: "Quick reply · Global clients",
+    heroWhatsapp: "WhatsApp",
     copyEmail: "Copy",
     copied: "Copied ✓",
   },
@@ -164,7 +168,7 @@ export default function Home() {
           <div className="hero-cta-row">
             <a
               className="showreel-btn"
-              href="https://t.me/gorshenin_ai"
+              href={CONTACTS.telegramUrl}
               target="_blank"
               rel="noreferrer"
             >
@@ -176,6 +180,20 @@ export default function Home() {
                 </svg>
               </span>
             </a>
+
+            {lang === "en" && (
+              <a
+                className="hero-whatsapp-btn"
+                href={CONTACTS.whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12.04 2a9.9 9.9 0 0 0-8.48 15.02L2 22l5.12-1.52A9.9 9.9 0 1 0 12.04 2Zm5.76 14.03c-.24.68-1.42 1.3-1.97 1.38-.5.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.3-5.07-4.5-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.6-.37.8-.37h.58c.19 0 .44-.07.69.53.25.61.86 2.1.94 2.25.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.37 2.45 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.4-.25.67-.15.28.1 1.74.82 2.04.97.3.15.5.22.58.35.07.13.07.75-.17 1.43Z" />
+                </svg>
+                <span>{copy.en.heroWhatsapp}</span>
+              </a>
+            )}
           </div>
         </div>
       </section>
@@ -246,10 +264,10 @@ export default function Home() {
           <div className="contact-cta-stack">
             <div className="contact-mail-wrap">
               <ContactMascot />
-              <a className="contact-mail" href="https://t.me/gorshenin_ai" target="_blank" rel="noreferrer">
+              <a className="contact-mail" href={CONTACTS.telegramUrl} target="_blank" rel="noreferrer">
                 <span className="contact-mail-copy">
                   <strong>{c.make}</strong>
-                  <span>@gorshenin_ai</span>
+                  <span>{CONTACTS.telegramHandle}</span>
                 </span>
                 <span className="contact-mail-arrow" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -260,8 +278,27 @@ export default function Home() {
               </a>
             </div>
 
+            {lang === "en" && (
+              <a className="contact-whatsapp" href={CONTACTS.whatsappUrl} target="_blank" rel="noreferrer">
+                <span className="contact-mail-copy">
+                  <strong>{copy.en.whatsappCta}</strong>
+                  <span>{copy.en.whatsappSub}</span>
+                </span>
+                <span className="contact-whatsapp-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12.04 2a9.9 9.9 0 0 0-8.48 15.02L2 22l5.12-1.52A9.9 9.9 0 1 0 12.04 2Zm5.76 14.03c-.24.68-1.42 1.3-1.97 1.38-.5.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.3-5.07-4.5-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.6-.37.8-.37h.58c.19 0 .44-.07.69.53.25.61.86 2.1.94 2.25.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.37 2.45 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.4-.25.67-.15.28.1 1.74.82 2.04.97.3.15.5.22.58.35.07.13.07.75-.17 1.43Z" />
+                  </svg>
+                </span>
+              </a>
+            )}
+
             <div className="contact-plates">
-              <a className="contact-plate" href="https://instagram.com/gorshenin.ai" target="_blank" rel="noreferrer">
+              <a
+                className="contact-plate"
+                href={lang === "ru" ? CONTACTS.instagramRuUrl : CONTACTS.instagramEnUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
                 <span className="contact-plate-top">
                   <span className="contact-plate-label">{lang === "ru" ? "Instagram*" : "Instagram"}</span>
                   <svg className="contact-plate-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -269,7 +306,9 @@ export default function Home() {
                     <path d="M8 7h9v9" />
                   </svg>
                 </span>
-                <strong className="contact-plate-value">@gorshenin.ai</strong>
+                <strong className="contact-plate-value">
+                  {lang === "ru" ? CONTACTS.instagramRuHandle : CONTACTS.instagramEnHandle}
+                </strong>
               </a>
 
               <button
@@ -284,7 +323,7 @@ export default function Home() {
                     {emailCopied ? c.copied : c.copyEmail}
                   </span>
                 </span>
-                <strong className="contact-plate-value">gorsheninai2001@gmail.com</strong>
+                <strong className="contact-plate-value">{CONTACTS.email}</strong>
               </button>
             </div>
             {lang === "ru" && (
