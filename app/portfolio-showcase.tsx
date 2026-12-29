@@ -21,12 +21,12 @@ type MediaItem = {
 const cinemaFilms = [
   {
     number: "01",
-    title: { ru: "ЛИСТ", en: "LIST" },
-    niche: { ru: "Недвижимость", en: "Real Estate" },
-    video: "/pro1.mp4",
-    poster: "/posters/pro1.jpg",
-    focus: "62% 36%",
-    keywords: ["лист", "list"],
+    title: { ru: "ЕСЕНИН", en: "STAGE VISUAL" },
+    niche: { ru: "LED-экраны", en: "Stage LED" },
+    video: "/works/led-esenin.mp4",
+    poster: "/posters/led-esenin.jpg",
+    focus: "50% 48%",
+    keywords: ["есенин", "esenin", "led"],
   },
   {
     number: "02",
@@ -48,12 +48,12 @@ const cinemaFilms = [
   },
   {
     number: "04",
-    title: { ru: "АРХИТЕКТУРА", en: "ARCHITECTURE" },
-    niche: { ru: "Недвижимость", en: "Real Estate" },
-    video: "/pro4.mp4",
-    poster: "/posters/pro4.jpg",
-    focus: "50% 32%",
-    keywords: ["недвижимость", "real estate", "жк"],
+    title: { ru: "КРИСТАЛЛ", en: "CRYSTAL LED" },
+    niche: { ru: "LED-экраны", en: "Stage LED" },
+    video: "/works/led-snowmaiden.mp4",
+    poster: "/posters/led-snowmaiden.jpg",
+    focus: "50% 50%",
+    keywords: ["снегурочка", "snowmaiden", "crystal"],
   },
 ] as const;
 
