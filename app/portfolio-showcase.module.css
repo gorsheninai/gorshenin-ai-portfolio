@@ -108,7 +108,10 @@
   animation: sky-cinema-reveal .68s cubic-bezier(.16, .84, .22, 1) both;
 }
 
+.skyCinema img,
 .skyCinema video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;

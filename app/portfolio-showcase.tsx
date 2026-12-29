@@ -21,24 +21,6 @@ type MediaItem = {
 const cinemaFilms = [
   {
     number: "01",
-    title: { ru: "ЛИСТ", en: "LIST" },
-    niche: { ru: "Недвижимость", en: "Real Estate" },
-    video: "/pro1.mp4",
-    poster: "/posters/pro1.jpg",
-    focus: "62% 36%",
-    keywords: ["лист", "list"],
-  },
-  {
-    number: "02",
-    title: { ru: "МЕТАЛЛИСТ", en: "METALLIST" },
-    niche: { ru: "Недвижимость", en: "Real Estate" },
-    video: "/pro2.mp4",
-    poster: "/posters/pro2.jpg",
-    focus: "56% 42%",
-    keywords: ["металлист", "metalist", "metallist"],
-  },
-  {
-    number: "03",
     title: { ru: "STATUS TEAM", en: "STATUS TEAM" },
     niche: { ru: "Fashion-шоу", en: "Fashion Show" },
     video: "/status.mp4",
@@ -47,13 +29,31 @@ const cinemaFilms = [
     keywords: ["status team", "status", "показ мод", "fashion", "runway"],
   },
   {
+    number: "02",
+    title: { ru: "СОН", en: "THE DREAM" },
+    niche: { ru: "Фэнтези-реклама", en: "Fantasy Film" },
+    video: "/works/re-dream-film.mp4",
+    poster: "/posters/re-dream-film.jpg",
+    focus: "50% 44%",
+    keywords: ["сон", "dream", "фэнтези"],
+  },
+  {
+    number: "03",
+    title: { ru: "ТВОЙ ДОМ", en: "YOUR HOME" },
+    niche: { ru: "Имиджевая реклама", en: "Brand Film" },
+    video: "/works/re-family-film.mp4",
+    poster: "/posters/re-family-film.jpg",
+    focus: "56% 40%",
+    keywords: ["твой дом", "family", "семейная"],
+  },
+  {
     number: "04",
-    title: { ru: "АРХИТЕКТУРА", en: "ARCHITECTURE" },
-    niche: { ru: "Недвижимость", en: "Real Estate" },
-    video: "/pro4.mp4",
-    poster: "/posters/pro4.jpg",
-    focus: "50% 32%",
-    keywords: ["недвижимость", "real estate", "жк"],
+    title: { ru: "КИНО-ПРОМО", en: "BRAND PROMO" },
+    niche: { ru: "Бренды и кино", en: "Cinema Promo" },
+    video: "/present.mp4",
+    poster: "/posters/present.jpg",
+    focus: "50% 35%",
+    keywords: ["промо", "promo", "бренд", "present"],
   },
 ] as const;
 
@@ -388,6 +388,13 @@ export default function PortfolioShowcase() {
       <section className={styles.realEstateStage} ref={realEstateStageRef}>
         <div className={styles.realEstate} ref={realEstateFrameRef}>
           <div className={styles.skyCinema} key={currentFilm.number}>
+            <img
+              className={styles.previewVideo}
+              src={currentFilm.poster}
+              alt=""
+              aria-hidden="true"
+              style={{ objectPosition: currentFilm.focus }}
+            />
             <VideoOrSlot
               src={currentFilm.video}
               item={currentFilmUpload}
