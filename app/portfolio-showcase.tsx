@@ -21,12 +21,12 @@ type MediaItem = {
 const cinemaFilms = [
   {
     number: "01",
-    title: { ru: "ЕСЕНИН", en: "STAGE VISUAL" },
+    title: { ru: "ЗОЛОТОЙ ПЕСОК", en: "GOLD DUST" },
     niche: { ru: "LED-экраны", en: "Stage LED" },
-    video: "/works/led-esenin.mp4",
-    poster: "/posters/led-esenin.jpg",
-    focus: "50% 48%",
-    keywords: ["есенин", "esenin", "led"],
+    video: "/works/led-gold.mp4",
+    poster: "/posters/led-gold.jpg",
+    focus: "50% 50%",
+    keywords: ["gold", "золот", "led"],
   },
   {
     number: "02",
